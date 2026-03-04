@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage & Co. — The World is Waiting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   VOYAGE & CO. — LUXURY TRAVEL WEBSITE
+   National Geographic meets Luxury Magazine
+   ============================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --deep-navy: #0a1628;
+  --warm-gold: #c9a84c;
+  --cream-white: #f5f0e8;
+  --rich-black: #0f0e0d;
+  --muted-gold: #8b6914;
+  --light-cream: #ede8dc;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--cream-white);
+  background: var(--rich-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--deep-navy); }
+::-webkit-scrollbar-thumb { background: var(--warm-gold); border-radius: 4px; }
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav.scrolled {
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 1rem 4rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cream-white);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--warm-gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--cream-white);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--warm-gold);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover { color: var(--warm-gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: transparent !important;
+  border: 1px solid var(--warm-gold) !important;
+  color: var(--warm-gold) !important;
+  padding: 0.6rem 1.5rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  cursor: pointer;
+  transition: all 0.3s !important;
+}
+
+.nav-cta:hover {
+  background: var(--warm-gold) !important;
+  color: var(--deep-navy) !important;
+}
+
+.nav-mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-mobile-toggle span {
+  width: 25px;
+  height: 1.5px;
+  background: var(--cream-white);
+  transition: all 0.3s;
+}
+
+/* ============================================
+   SECTION REVEAL ANIMATION
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+.reveal-delay-5 { transition-delay: 0.75s; }
+
+/* ============================================
+   SECTION HEADER STYLES
+   ============================================ */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--warm-gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--warm-gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--cream-white);
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: rgba(245, 240, 232, 0.6);
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   GOLD SHIMMER BUTTON
+   ============================================ */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, var(--warm-gold), #d4b85a, var(--muted-gold));
+  color: var(--deep-navy);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-gold:hover::before { left: 100%; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201, 168, 76, 0.3); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  color: var(--warm-gold);
+  border: 1px solid var(--warm-gold);
+  padding: 0.9rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+}
+
+/* ============================================
+   1. HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: transform 0.1s linear;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 22, 40, 0.4) 0%,
+    rgba(10, 22, 40, 0.2) 40%,
+    rgba(10, 22, 40, 0.6) 80%,
+    rgba(15, 14, 13, 1) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--warm-gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: heroFadeUp 1s 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: heroFadeUp 1.2s 0.6s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--warm-gold);
+}
+
+.hero-description {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.7);
+  margin-bottom: 3rem;
+  line-height: 1.7;
+  opacity: 0;
+  animation: heroFadeUp 1s 0.9s forwards;
+}
+
+/* Hero Search Bar */
+.hero-search {
+  display: flex;
+  align-items: center;
+  background: rgba(245, 240, 232, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 60px;
+  padding: 0.5rem 0.5rem 0.5rem 2rem;
+  max-width: 650px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: heroFadeUp 1s 1.2s forwards;
+}
+
+.hero-search-icon {
+  color: var(--warm-gold);
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.hero-search input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--cream-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.hero-search input::placeholder {
+  color: rgba(245, 240, 232, 0.4);
+}
+
+.hero-search button {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.hero-search button:hover {
+  background: #d4b85a;
+  box-shadow: 0 5px 25px rgba(201, 168, 76, 0.3);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: heroFadeUp 1s 1.5s forwards;
+}
+
+.hero-scroll-indicator span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(245, 240, 232, 0.4);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--warm-gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ============================================
+   2. FEATURED DESTINATIONS
+   ============================================ */
+.destinations {
+  padding: 8rem 4rem;
+  background: var(--rich-black);
+}
+
+.destinations-header {
+  margin-bottom: 4rem;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.dest-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  group: true;
+}
+
+.dest-card:nth-child(1) { grid-column: span 2; grid-row: span 1; min-height: 500px; }
+.dest-card:nth-child(2) { min-height: 500px; }
+.dest-card:nth-child(3) { min-height: 400px; }
+.dest-card:nth-child(4) { grid-column: span 2; min-height: 400px; }
+.dest-card:nth-child(5) { min-height: 350px; }
+.dest-card:nth-child(6) { grid-column: span 2; min-height: 350px; }
+.dest-card:nth-child(7) { min-height: 400px; }
+.dest-card:nth-child(8) { grid-column: span 2; min-height: 400px; }
+.dest-card:nth-child(9) { grid-column: span 2; min-height: 350px; }
+.dest-card:nth-child(10) { min-height: 350px; }
+.dest-card:nth-child(11) { min-height: 400px; }
+.dest-card:nth-child(12) { grid-column: span 2; min-height: 400px; }
+
+.dest-card-img {
+  position: absolute;
+  inset: 0;
+}
+
+.dest-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dest-card:hover .dest-card-img img {
+  transform: scale(1.08);
+}
+
+.dest-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 22, 40, 0.9) 0%,
+    rgba(10, 22, 40, 0.1) 50%,
+    transparent 100%
+  );
+  z-index: 1;
+  transition: background 0.5s;
+}
+
+.dest-card:hover .dest-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(10, 22, 40, 0.95) 0%,
+    rgba(10, 22, 40, 0.3) 60%,
+    rgba(10, 22, 40, 0.1) 100%
+  );
+}
+
+.dest-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2.5rem;
+  z-index: 2;
+  transform: translateY(20px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dest-card:hover .dest-card-content {
+  transform: translateY(0);
+}
+
+.dest-card-country {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--warm-gold);
+  margin-bottom: 0.5rem;
+}
+
+.dest-card-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.dest-card-price {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.7);
+  margin-bottom: 1.5rem;
+}
+
+.dest-card-price strong {
+  color: var(--warm-gold);
+  font-size: 1.1rem;
+}
+
+.dest-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--warm-gold);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dest-card:hover .dest-card-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dest-card-btn svg {
+  transition: transform 0.3s;
+}
+
+.dest-card-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   3. TOURS SECTION
+   ============================================ */
+.tours {
+  padding: 8rem 4rem;
+  background: linear-gradient(180deg, var(--rich-black) 0%, var(--deep-navy) 100%);
+}
+
+.tours-header {
+  margin-bottom: 4rem;
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.tour-card {
+  background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(245, 240, 232, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tour-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(201, 168, 76, 0.2);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.tour-card-img {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.tour-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.tour-card:hover .tour-card-img img {
+  transform: scale(1.05);
+}
+
+.tour-card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(10px);
+  color: var(--warm-gold);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+}
+
+.tour-card-body {
+  padding: 1.8rem;
+}
+
+.tour-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.tour-card-route {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--warm-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.2rem;
+}
+
+.tour-card-duration {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.5);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tour-card-highlights {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  padding: 0;
+}
+
+.tour-card-highlights li {
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.65);
+  padding: 0.35rem 0;
+  padding-left: 1.2rem;
+  position: relative;
+  font-weight: 300;
+}
+
+.tour-card-highlights li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--warm-gold);
+  font-size: 0.45rem;
+  top: 0.6rem;
+}
+
+.tour-card-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.tour-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tour-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(245, 240, 232, 0.35);
+}
+
+.tour-meta-value {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(245, 240, 232, 0.8);
+}
+
+.tour-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.tour-card-price {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(245, 240, 232, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.tour-card-price strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--warm-gold);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.tour-book-btn {
+  background: transparent;
+  border: 1px solid var(--warm-gold);
+  color: var(--warm-gold);
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 4px;
+}
+
+.tour-book-btn:hover {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+}
+
+/* ============================================
+   4. CRUISES SECTION
+   ============================================ */
+.cruises {
+  padding: 8rem 4rem;
+  background: var(--deep-navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.cruises::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--warm-gold), transparent);
+}
+
+.cruises-header {
+  margin-bottom: 4rem;
+}
+
+.cruises-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.cruise-card {
+  background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(245, 240, 232, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cruise-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201, 168, 76, 0.15);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.cruise-card-img {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.cruise-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.cruise-card:hover .cruise-card-img img {
+  transform: scale(1.05);
+}
+
+.cruise-card-duration {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(10, 22, 40, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--warm-gold);
+  letter-spacing: 0.1em;
+}
+
+.cruise-card-body {
+  padding: 2rem;
+}
+
+.cruise-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cruise-card-route {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(245, 240, 232, 0.5);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.cruise-amenities {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.cruise-amenity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cruise-amenity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-gold);
+}
+
+.cruise-amenity-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.4);
+}
+
+.cruise-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cruise-card-price {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(245, 240, 232, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cruise-card-price strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--warm-gold);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* ============================================
+   5. INTERACTIVE MAP
+   ============================================ */
+.map-section {
+  padding: 8rem 4rem;
+  background: var(--deep-navy);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+}
+
+.map-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 4rem auto 0;
+  aspect-ratio: 2 / 1;
+}
+
+.map-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-dot {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.map-dot-outer {
+  fill: rgba(201, 168, 76, 0.2);
+  animation: dotPulse 3s infinite;
+}
+
+.map-dot-inner {
+  fill: var(--warm-gold);
+}
+
+.map-dot:hover .map-dot-outer {
+  fill: rgba(201, 168, 76, 0.4);
+}
+
+.map-dot:hover .map-dot-inner {
+  fill: #e0c060;
+}
+
+@keyframes dotPulse {
+  0%, 100% { r: 12; opacity: 0.3; }
+  50% { r: 18; opacity: 0.6; }
+}
+
+.map-tooltip {
+  position: absolute;
+  background: rgba(10, 22, 40, 0.95);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.map-tooltip.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.map-tooltip-city {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.map-tooltip-price {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--warm-gold);
+}
+
+.map-route {
+  fill: none;
+  stroke: var(--warm-gold);
+  stroke-width: 1;
+  stroke-dasharray: 8 4;
+  opacity: 0.3;
+  stroke-dashoffset: 1000;
+  animation: drawRoute 20s linear infinite;
+}
+
+@keyframes drawRoute {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ============================================
+   6. TOUR GUIDES
+   ============================================ */
+.guides {
+  padding: 8rem 4rem;
+  background: var(--rich-black);
+}
+
+.guides-header {
+  margin-bottom: 4rem;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.guide-card {
+  background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(245, 240, 232, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.guide-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201, 168, 76, 0.15);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.guide-card-img {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.guide-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s;
+}
+
+.guide-card:hover .guide-card-img img {
+  transform: scale(1.05);
+}
+
+.guide-card-body {
+  padding: 2rem 1.5rem;
+}
+
+.guide-card-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.guide-card-specialty {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--warm-gold);
+  margin-bottom: 1rem;
+}
+
+.guide-card-stars {
+  color: var(--warm-gold);
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.guide-card-bio {
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.55);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+
+.guide-card-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.guide-meta-item {
+  text-align: center;
+}
+
+.guide-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(245, 240, 232, 0.3);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.guide-meta-value {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(245, 240, 232, 0.8);
+}
+
+/* ============================================
+   7. BOOKING SECTION
+   ============================================ */
+.booking {
+  padding: 8rem 0;
+  background: var(--light-cream);
+  color: var(--deep-navy);
+}
+
+.booking-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 700px;
+}
+
+.booking-form-side {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.booking .section-label { color: var(--muted-gold); }
+.booking .section-title { color: var(--deep-navy); }
+.booking .section-subtitle { color: rgba(10, 22, 40, 0.5); }
+
+.booking-form {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(10, 22, 40, 0.5);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(10, 22, 40, 0.04);
+  border: 1px solid rgba(10, 22, 40, 0.12);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--deep-navy);
+  transition: all 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--warm-gold);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.booking-img-side {
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-img-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10, 22, 40, 0.3), transparent);
+}
+
+/* ============================================
+   8. TICKETS & EXPERIENCES
+   ============================================ */
+.tickets {
+  padding: 8rem 4rem;
+  background: var(--rich-black);
+}
+
+.tickets-header {
+  margin-bottom: 4rem;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.ticket-card {
+  background: rgba(245, 240, 232, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.ticket-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+/* Torn edge effect */
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 80px;
+  height: 20px;
+  z-index: 2;
+  background: radial-gradient(circle at 10px 0, transparent 10px, rgba(245, 240, 232, 0.04) 10px) repeat-x;
+  background-size: 20px 20px;
+  background-position: 0 10px;
+}
+
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  height: 1px;
+  border-top: 2px dashed rgba(245, 240, 232, 0.1);
+  z-index: 2;
+}
+
+.ticket-top {
+  padding: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.ticket-location {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--warm-gold);
+  margin-bottom: 0.5rem;
+}
+
+.ticket-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-duration {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.45);
+  font-weight: 300;
+}
+
+.ticket-bottom {
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-price {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(245, 240, 232, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ticket-price strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--warm-gold);
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.ticket-btn {
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: var(--warm-gold);
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.ticket-btn:hover {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+}
+
+/* ============================================
+   9. TESTIMONIALS
+   ============================================ */
+.testimonials {
+  padding: 8rem 4rem;
+  background: linear-gradient(180deg, var(--rich-black), var(--deep-navy));
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.testimonials-header .section-label {
+  justify-content: center;
+}
+
+.testimonials-header .section-label::before { display: none; }
+
+.testimonials-header .section-subtitle {
+  margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(245, 240, 232, 0.06);
+  border-radius: 16px;
+  padding: 2.5rem;
+  transition: all 0.5s;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(201, 168, 76, 0.15);
+  transform: translateY(-5px);
+}
+
+.testimonial-stars {
+  color: var(--warm-gold);
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgba(245, 240, 232, 0.8);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.testimonial-quote::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--warm-gold);
+  position: absolute;
+  top: -1.5rem;
+  left: -0.5rem;
+  opacity: 0.3;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-author-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(201, 168, 76, 0.3);
+}
+
+.testimonial-author-name {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.testimonial-author-dest {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--warm-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   10. NEWSLETTER
+   ============================================ */
+.newsletter {
+  padding: 8rem 4rem;
+  background: var(--deep-navy);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 50%);
+}
+
+.newsletter-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.newsletter-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.5);
+  margin-bottom: 3rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  background: rgba(245, 240, 232, 0.06);
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  border-radius: 60px;
+  padding: 0.4rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 1rem 1.5rem;
+  color: var(--cream-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(245, 240, 232, 0.3);
+}
+
+.newsletter-form button {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.newsletter-form button:hover {
+  background: #d4b85a;
+  box-shadow: 0 5px 20px rgba(201, 168, 76, 0.3);
+}
+
+/* ============================================
+   11. FOOTER
+   ============================================ */
+.footer {
+  padding: 5rem 4rem 2rem;
+  background: #060a10;
+  color: rgba(245, 240, 232, 0.5);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 3rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.footer-brand .nav-logo {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 280px;
+  margin-bottom: 1.5rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(245, 240, 232, 0.5);
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 0.8rem;
+}
+
+.footer-social a:hover {
+  border-color: var(--warm-gold);
+  color: var(--warm-gold);
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--warm-gold);
+  margin-bottom: 1.5rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-col ul li a {
+  color: rgba(245, 240, 232, 0.45);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 300;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover { color: var(--cream-white); }
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(245, 240, 232, 0.45);
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  font-weight: 300;
+}
+
+.footer-contact-item svg {
+  color: var(--warm-gold);
+  flex-shrink: 0;
+}
+
+.footer-cta {
+  margin-top: 1.5rem;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+}
+
+.footer-bottom a {
+  color: rgba(245, 240, 232, 0.35);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-bottom a:hover { color: var(--warm-gold); }
+
+/* ============================================
+   MODAL SYSTEM
+   ============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 40, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal {
+  background: var(--rich-black);
+  border: 1px solid rgba(245, 240, 232, 0.08);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 22, 40, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  color: var(--cream-white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s;
+}
+
+.modal-close:hover {
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+  border-color: var(--warm-gold);
+}
+
+/* ---- City Detail Modal ---- */
+.city-modal-gallery {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.city-modal-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.city-modal-gallery img.active {
+  opacity: 1;
+}
+
+.gallery-nav {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.gallery-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(245, 240, 232, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.gallery-dot.active {
+  background: var(--warm-gold);
+  transform: scale(1.3);
+}
+
+.gallery-arrows {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gallery-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 240, 232, 0.15);
+  color: var(--cream-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  pointer-events: all;
+}
+
+.gallery-arrow:hover {
+  background: rgba(201, 168, 76, 0.3);
+  border-color: var(--warm-gold);
+}
+
+.city-modal-body {
+  padding: 2.5rem;
+}
+
+.city-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.city-modal-name {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.city-modal-country {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--warm-gold);
+  margin-bottom: 0.3rem;
+}
+
+.city-modal-price-tag {
+  text-align: right;
+}
+
+.city-modal-price-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.4);
+}
+
+.city-modal-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--warm-gold);
+  font-weight: 600;
+}
+
+.city-modal-desc {
+  font-weight: 300;
+  font-size: 1rem;
+  color: rgba(245, 240, 232, 0.65);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.city-modal-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.city-highlight {
+  background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(245, 240, 232, 0.06);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.city-highlight-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.city-highlight-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.35);
+  margin-bottom: 0.25rem;
+}
+
+.city-highlight-value {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--cream-white);
+}
+
+.city-modal-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.city-modal-actions .btn-gold { flex: 1; justify-content: center; }
+.city-modal-actions .btn-outline { flex: 1; justify-content: center; }
+
+/* ---- Booking Modal ---- */
+.booking-modal { max-width: 600px; }
+
+.booking-modal-header {
+  padding: 2.5rem 2.5rem 0;
+}
+
+.booking-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.booking-modal-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(245, 240, 232, 0.5);
+  font-weight: 300;
+}
+
+.booking-modal-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+.booking-modal-body .form-group {
+  margin-bottom: 1.2rem;
+}
+
+.booking-modal-body .form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(245, 240, 232, 0.4);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.booking-modal-body .form-group input,
+.booking-modal-body .form-group select,
+.booking-modal-body .form-group textarea {
+  width: 100%;
+  background: rgba(245, 240, 232, 0.04);
+  border: 1px solid rgba(245, 240, 232, 0.1);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--cream-white);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.booking-modal-body .form-group input:focus,
+.booking-modal-body .form-group select:focus,
+.booking-modal-body .form-group textarea:focus {
+  border-color: var(--warm-gold);
+}
+
+.booking-modal-body .form-group select option {
+  background: var(--deep-navy);
+  color: var(--cream-white);
+}
+
+.booking-modal-body .form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.booking-modal-body .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.booking-modal-summary {
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.booking-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+}
+
+.booking-summary-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.4);
+}
+
+.booking-summary-value {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--cream-white);
+}
+
+.booking-summary-total {
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.booking-summary-total .booking-summary-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--warm-gold);
+  font-weight: 600;
+}
+
+/* ---- Booking Steps ---- */
+.booking-steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.booking-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  padding: 0 0.5rem;
+}
+
+.booking-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 240, 232, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(245, 240, 232, 0.4);
+  transition: all 0.4s;
+}
+
+.booking-step.active .booking-step-num {
+  border-color: var(--warm-gold);
+  background: var(--warm-gold);
+  color: var(--deep-navy);
+}
+
+.booking-step.completed .booking-step-num {
+  border-color: var(--warm-gold);
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--warm-gold);
+}
+
+.booking-step-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.3);
+  transition: color 0.3s;
+}
+
+.booking-step.active .booking-step-label,
+.booking-step.completed .booking-step-label {
+  color: var(--warm-gold);
+}
+
+.booking-step-connector {
+  position: absolute;
+  top: 16px;
+  right: -50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(245, 240, 232, 0.1);
+  z-index: -1;
+}
+
+.booking-step.completed .booking-step-connector {
+  background: var(--warm-gold);
+}
+
+.booking-step:last-child .booking-step-connector { display: none; }
+
+.booking-step-content {
+  display: none;
+}
+
+.booking-step-content.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.booking-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.booking-nav .btn-gold,
+.booking-nav .btn-outline {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ---- Confirmation Screen ---- */
+.confirmation {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.confirmation-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  border: 2px solid var(--warm-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2rem;
+  color: var(--warm-gold);
+}
+
+.confirmation-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.confirmation-ref {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--warm-gold);
+  background: rgba(201, 168, 76, 0.08);
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.confirmation-msg {
+  font-size: 0.95rem;
+  color: rgba(245, 240, 232, 0.6);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto 2rem;
+}
+
+/* ---- Toast Notification ---- */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--deep-navy);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 12px;
+  padding: 1.2rem 1.8rem;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 400px;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warm-gold);
+  flex-shrink: 0;
+}
+
+.toast-text {
+  font-size: 0.85rem;
+  color: var(--cream-white);
+  font-weight: 300;
+}
+
+.toast-text strong {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1200px) {
+  .tours-grid { grid-template-columns: repeat(2, 1fr); }
+  .guides-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .destinations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dest-card:nth-child(1) { grid-column: span 2; }
+  .dest-card:nth-child(4) { grid-column: span 1; }
+  .dest-card:nth-child(6) { grid-column: span 2; }
+  .cruises-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 40, 0.98);
+    backdrop-filter: blur(20px);
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    z-index: 1000;
+  }
+
+  .nav-links.mobile-open a {
+    font-size: 1rem;
+  }
+
+  .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+
+  .destinations { padding: 4rem 1.5rem; }
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+  .dest-card:nth-child(1),
+  .dest-card:nth-child(4),
+  .dest-card:nth-child(6) { grid-column: span 1; }
+  .dest-card { min-height: 350px !important; }
+
+  .tours { padding: 4rem 1.5rem; }
+  .tours-grid { grid-template-columns: 1fr; max-width: 450px; }
+
+  .cruises { padding: 4rem 1.5rem; }
+
+  .map-section { padding: 4rem 1.5rem; }
+
+  .guides { padding: 4rem 1.5rem; }
+  .guides-grid { grid-template-columns: 1fr; max-width: 400px; }
+
+  .booking-inner {
+    grid-template-columns: 1fr;
+  }
+  .booking-form-side { padding: 3rem 1.5rem; }
+  .booking-img-side { height: 300px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .tickets { padding: 4rem 1.5rem; }
+  .tickets-grid { grid-template-columns: 1fr; max-width: 400px; }
+
+  .testimonials { padding: 4rem 1.5rem; }
+  .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+
+  .newsletter { padding: 4rem 1.5rem; }
+
+  .footer { padding: 3rem 1.5rem 1.5rem; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+
+  .modal { border-radius: 12px; }
+  .city-modal-gallery { height: 250px; }
+  .city-modal-highlights { grid-template-columns: 1fr; }
+  .city-modal-header { flex-direction: column; gap: 1rem; }
+  .city-modal-price-tag { text-align: left; }
+  .city-modal-actions { flex-direction: column; }
+  .booking-modal-body .form-row { grid-template-columns: 1fr; }
+
+  .hero-search {
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+  .hero-search-icon { display: none; }
+  .hero-search input { text-align: center; padding: 0.8rem; }
+  .hero-search button { width: 100%; }
+
+  .newsletter-form {
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 1rem;
+  }
+  .newsletter-form input { text-align: center; }
+  .newsletter-form button { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">Voyage <span>&</span> Co.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#tours">Tours</a></li>
+    <li><a href="#cruises">Cruises</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="nav-mobile-toggle" id="navToggle" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===================== 1. HERO SECTION ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Dramatic cityscape" id="heroBg">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Luxury Travel Redefined</p>
+    <h1 class="hero-title">The World is <em>Waiting</em></h1>
+    <p class="hero-description">Curated journeys to the world's most extraordinary destinations. Where every moment is crafted, every detail considered, every memory unforgettable.</p>
+    <a href="#destinations" class="btn-gold" style="opacity:0;animation:heroFadeUp 1s 1.2s forwards;text-decoration:none;">
+      Explore Destinations
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===================== 2. FEATURED DESTINATIONS ===================== -->
+<section class="destinations" id="destinations">
+  <div class="destinations-header reveal">
+    <p class="section-label">Featured Destinations</p>
+    <h2 class="section-title">Beautiful Cities<br>Around the Globe</h2>
+    <p class="section-subtitle">From the romantic streets of Paris to the serene shores of the Maldives — discover our hand-picked destinations.</p>
+  </div>
+
+  <div class="destinations-grid">
+    <!-- Paris -->
+    <div class="dest-card reveal reveal-delay-1">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/532826/pexels-photo-532826.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Paris" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">France</p>
+        <h3 class="dest-card-name">Paris</h3>
+        <p class="dest-card-price">From <strong>$1,299</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Santorini -->
+    <div class="dest-card reveal reveal-delay-2">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/1010657/pexels-photo-1010657.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Santorini" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Greece</p>
+        <h3 class="dest-card-name">Santorini</h3>
+        <p class="dest-card-price">From <strong>$1,599</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Tokyo -->
+    <div class="dest-card reveal reveal-delay-3">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tokyo" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Japan</p>
+        <h3 class="dest-card-name">Tokyo</h3>
+        <p class="dest-card-price">From <strong>$1,899</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Maldives -->
+    <div class="dest-card reveal reveal-delay-2">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Maldives" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Maldives</p>
+        <h3 class="dest-card-name">Maldives</h3>
+        <p class="dest-card-price">From <strong>$2,199</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- New York -->
+    <div class="dest-card reveal reveal-delay-3">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/802024/pexels-photo-802024.jpeg?auto=compress&cs=tinysrgb&w=800" alt="New York" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">United States</p>
+        <h3 class="dest-card-name">New York</h3>
+        <p class="dest-card-price">From <strong>$999</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Amalfi Coast -->
+    <div class="dest-card reveal reveal-delay-4">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Amalfi Coast" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Italy</p>
+        <h3 class="dest-card-name">Amalfi Coast</h3>
+        <p class="dest-card-price">From <strong>$1,799</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Armenia -->
+    <div class="dest-card reveal reveal-delay-1">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/11885453/pexels-photo-11885453.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Armenia" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Armenia</p>
+        <h3 class="dest-card-name">Armenia</h3>
+        <p class="dest-card-price">From <strong>$899</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Bali -->
+    <div class="dest-card reveal reveal-delay-2">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Bali" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Indonesia</p>
+        <h3 class="dest-card-name">Bali</h3>
+        <p class="dest-card-price">From <strong>$1,499</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Dubai -->
+    <div class="dest-card reveal reveal-delay-3">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/1470502/pexels-photo-1470502.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dubai" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">UAE</p>
+        <h3 class="dest-card-name">Dubai</h3>
+        <p class="dest-card-price">From <strong>$1,699</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Machu Picchu -->
+    <div class="dest-card reveal reveal-delay-1">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Machu Picchu" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Peru</p>
+        <h3 class="dest-card-name">Machu Picchu</h3>
+        <p class="dest-card-price">From <strong>$1,399</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Barcelona -->
+    <div class="dest-card reveal reveal-delay-2">
+      <div class="dest-card-img">
+        <img src="https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Barcelona" loading="lazy">
+      </div>
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-content">
+        <p class="dest-card-country">Spain</p>
+        <h3 class="dest-card-name">Barcelona</h3>
+        <p class="dest-card-price">From <strong>$1,199</strong> / person</p>
+        <a href="#" class="dest-card-btn">Explore <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. TOURS SECTION ===================== -->
+<section class="tours" id="tours">
+  <div class="tours-header reveal">
+    <p class="section-label">Curated Tours</p>
+    <h2 class="section-title">Unforgettable Journeys,<br>Expertly Crafted</h2>
+    <p class="section-subtitle">Multi-destination tours designed by seasoned travelers. Every route tells a story.</p>
+  </div>
+
+  <div class="tours-grid">
+    <!-- Mediterranean Magic -->
+    <div class="tour-card reveal reveal-delay-1">
+      <div class="tour-card-img">
+        <img src="https://images.pexels.com/photos/1010657/pexels-photo-1010657.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mediterranean" loading="lazy">
+        <span class="tour-card-badge">Best Seller</span>
+      </div>
+      <div class="tour-card-body">
+        <h3 class="tour-card-title">Mediterranean Magic</h3>
+        <p class="tour-card-route">Italy · Greece · Croatia</p>
+        <p class="tour-card-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          8 Days / 7 Nights
+        </p>
+        <ul class="tour-card-highlights">
+          <li>Private gondola ride in Venice</li>
+          <li>Sunset dinner in Santorini</li>
+          <li>Dubrovnik old town walking tour</li>
+          <li>Wine tasting in Tuscany</li>
+        </ul>
+        <div class="tour-card-meta">
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Group</span>
+            <span class="tour-meta-value">12 max</span>
+          </div>
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Difficulty</span>
+            <span class="tour-meta-value">Easy</span>
+          </div>
+        </div>
+        <div class="tour-card-footer">
+          <div class="tour-card-price">
+            Per person
+            <strong>$3,299</strong>
+          </div>
+          <button class="tour-book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asian Wonders -->
+    <div class="tour-card reveal reveal-delay-2">
+      <div class="tour-card-img">
+        <img src="https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Asia" loading="lazy">
+        <span class="tour-card-badge">Popular</span>
+      </div>
+      <div class="tour-card-body">
+        <h3 class="tour-card-title">Asian Wonders</h3>
+        <p class="tour-card-route">Japan · Thailand · Bali</p>
+        <p class="tour-card-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          10 Days / 9 Nights
+        </p>
+        <ul class="tour-card-highlights">
+          <li>Temple visit in Kyoto</li>
+          <li>Street food tour in Bangkok</li>
+          <li>Balinese spa & wellness retreat</li>
+          <li>Mount Fuji sunrise viewing</li>
+        </ul>
+        <div class="tour-card-meta">
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Group</span>
+            <span class="tour-meta-value">10 max</span>
+          </div>
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Difficulty</span>
+            <span class="tour-meta-value">Moderate</span>
+          </div>
+        </div>
+        <div class="tour-card-footer">
+          <div class="tour-card-price">
+            Per person
+            <strong>$2,899</strong>
+          </div>
+          <button class="tour-book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- European Highlights -->
+    <div class="tour-card reveal reveal-delay-3">
+      <div class="tour-card-img">
+        <img src="https://images.pexels.com/photos/532826/pexels-photo-532826.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Europe" loading="lazy">
+        <span class="tour-card-badge">New</span>
+      </div>
+      <div class="tour-card-body">
+        <h3 class="tour-card-title">European Highlights</h3>
+        <p class="tour-card-route">France · Spain · Switzerland</p>
+        <p class="tour-card-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          12 Days / 11 Nights
+        </p>
+        <ul class="tour-card-highlights">
+          <li>Eiffel Tower private viewing</li>
+          <li>Barcelona architectural tour</li>
+          <li>Swiss Alps scenic train ride</li>
+          <li>Provence lavender fields visit</li>
+        </ul>
+        <div class="tour-card-meta">
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Group</span>
+            <span class="tour-meta-value">8 max</span>
+          </div>
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Difficulty</span>
+            <span class="tour-meta-value">Easy</span>
+          </div>
+        </div>
+        <div class="tour-card-footer">
+          <div class="tour-card-price">
+            Per person
+            <strong>$3,599</strong>
+          </div>
+          <button class="tour-book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caribbean Dream -->
+    <div class="tour-card reveal reveal-delay-4">
+      <div class="tour-card-img">
+        <img src="https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Caribbean" loading="lazy">
+        <span class="tour-card-badge">Limited</span>
+      </div>
+      <div class="tour-card-body">
+        <h3 class="tour-card-title">Caribbean Dream</h3>
+        <p class="tour-card-route">Multiple Islands Cruise</p>
+        <p class="tour-card-duration">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          7 Days / 6 Nights
+        </p>
+        <ul class="tour-card-highlights">
+          <li>Private island beach day</li>
+          <li>Snorkeling coral reefs</li>
+          <li>Caribbean cooking class</li>
+          <li>Sunset catamaran cruise</li>
+        </ul>
+        <div class="tour-card-meta">
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Group</span>
+            <span class="tour-meta-value">15 max</span>
+          </div>
+          <div class="tour-meta-item">
+            <span class="tour-meta-label">Difficulty</span>
+            <span class="tour-meta-value">Easy</span>
+          </div>
+        </div>
+        <div class="tour-card-footer">
+          <div class="tour-card-price">
+            Per person
+            <strong>$2,499</strong>
+          </div>
+          <button class="tour-book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. CRUISES SECTION ===================== -->
+<section class="cruises" id="cruises">
+  <div class="cruises-header reveal">
+    <p class="section-label">Luxury Cruises</p>
+    <h2 class="section-title">Sail the World<br>in Grandeur</h2>
+    <p class="section-subtitle">World-class ships, breathtaking routes, and unparalleled onboard luxury.</p>
+  </div>
+
+  <div class="cruises-grid">
+    <!-- Mediterranean Splendor -->
+    <div class="cruise-card reveal reveal-delay-1">
+      <div class="cruise-card-img">
+        <img src="https://images.pexels.com/photos/1295138/pexels-photo-1295138.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mediterranean Cruise" loading="lazy">
+        <span class="cruise-card-duration">12 Nights</span>
+      </div>
+      <div class="cruise-card-body">
+        <h3 class="cruise-card-title">Mediterranean Splendor</h3>
+        <p class="cruise-card-route">Barcelona → Rome → Athens → Dubrovnik → Venice</p>
+        <div class="cruise-amenities">
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11h18M12 2v4m-5 5v8m10-8v8M5 22h14"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Dining</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Spa</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Shows</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Excursions</span>
+          </div>
+        </div>
+        <div class="cruise-card-footer">
+          <div class="cruise-card-price">
+            Per person
+            <strong>$4,500</strong>
+          </div>
+          <button class="btn-outline">Reserve</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caribbean Paradise -->
+    <div class="cruise-card reveal reveal-delay-2">
+      <div class="cruise-card-img">
+        <img src="https://images.pexels.com/photos/3794804/pexels-photo-3794804.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caribbean Cruise" loading="lazy">
+        <span class="cruise-card-duration">7 Nights</span>
+      </div>
+      <div class="cruise-card-body">
+        <h3 class="cruise-card-title">Caribbean Paradise</h3>
+        <p class="cruise-card-route">Miami → Cozumel → Grand Cayman → Jamaica → Miami</p>
+        <div class="cruise-amenities">
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11h18M12 2v4m-5 5v8m10-8v8M5 22h14"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Dining</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Spa</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Shows</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Excursions</span>
+          </div>
+        </div>
+        <div class="cruise-card-footer">
+          <div class="cruise-card-price">
+            Per person
+            <strong>$2,800</strong>
+          </div>
+          <button class="btn-outline">Reserve</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Norwegian Fjords -->
+    <div class="cruise-card reveal reveal-delay-3">
+      <div class="cruise-card-img">
+        <img src="https://images.pexels.com/photos/2193300/pexels-photo-2193300.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Norwegian Cruise" loading="lazy">
+        <span class="cruise-card-duration">10 Nights</span>
+      </div>
+      <div class="cruise-card-body">
+        <h3 class="cruise-card-title">Norwegian Fjords</h3>
+        <p class="cruise-card-route">Bergen → Geiranger → Tromsø → Lofoten → Oslo</p>
+        <div class="cruise-amenities">
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11h18M12 2v4m-5 5v8m10-8v8M5 22h14"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Dining</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Spa</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Shows</span>
+          </div>
+          <div class="cruise-amenity">
+            <div class="cruise-amenity-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="cruise-amenity-label">Excursions</span>
+          </div>
+        </div>
+        <div class="cruise-card-footer">
+          <div class="cruise-card-price">
+            Per person
+            <strong>$3,900</strong>
+          </div>
+          <button class="btn-outline">Reserve</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. INTERACTIVE MAP ===================== -->
+<section class="map-section" id="map">
+  <div class="reveal">
+    <p class="section-label" style="justify-content:center;">
+      <span style="display:flex;align-items:center;gap:1rem;"><span style="width:40px;height:1px;background:var(--warm-gold);"></span>Our Global Network</span>
+    </p>
+    <h2 class="section-title">Where Will You<br>Go Next?</h2>
+  </div>
+
+  <div class="map-container reveal reveal-delay-1">
+    <svg class="map-svg" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+      <!-- Simplified world map paths -->
+      <defs>
+        <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#1a2f4a;stop-opacity:0.6"/>
+          <stop offset="100%" style="stop-color:#0f1d33;stop-opacity:0.8"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Continents (simplified shapes) -->
+      <!-- North America -->
+      <path d="M120 120 L280 100 L320 140 L340 200 L300 280 L260 300 L220 290 L180 250 L140 220 L110 180 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- South America -->
+      <path d="M250 320 L300 310 L330 350 L340 420 L320 490 L280 520 L250 500 L240 440 L235 380 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Europe -->
+      <path d="M480 100 L580 90 L620 120 L610 170 L570 190 L520 200 L490 180 L470 140 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Africa -->
+      <path d="M500 220 L580 210 L620 260 L630 340 L600 420 L550 450 L510 420 L490 350 L480 280 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Asia -->
+      <path d="M640 80 L850 70 L950 120 L970 200 L920 250 L850 270 L780 260 L720 230 L680 200 L650 150 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Southeast Asia / Indonesia -->
+      <path d="M850 280 L920 270 L970 300 L990 330 L960 350 L900 340 L870 310 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <!-- Australia -->
+      <path d="M920 380 L1020 370 L1060 410 L1050 460 L1000 480 L940 470 L910 430 Z" fill="url(#mapGrad)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+
+      <!-- Connection routes (dotted lines) -->
+      <path class="map-route" d="M270 250 C350 200, 420 170, 530 155" />
+      <path class="map-route" d="M530 155 C580 160, 560 170, 560 185" style="animation-delay: -5s"/>
+      <path class="map-route" d="M560 185 C620 200, 680 180, 780 160" style="animation-delay: -10s"/>
+      <path class="map-route" d="M780 160 C820 200, 860 260, 900 310" style="animation-delay: -15s"/>
+      <path class="map-route" d="M530 155 C500 220, 510 270, 550 310" style="animation-delay: -8s"/>
+
+      <!-- City dots -->
+      <!-- New York -->
+      <g class="map-dot" data-city="New York" data-price="$999" onmouseenter="showMapTooltip(event, 'New York', '$999')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="270" cy="190" r="12"/>
+        <circle class="map-dot-inner" cx="270" cy="190" r="4"/>
+      </g>
+      <!-- Paris -->
+      <g class="map-dot" data-city="Paris" data-price="$1,299" onmouseenter="showMapTooltip(event, 'Paris', '$1,299')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="530" cy="135" r="12"/>
+        <circle class="map-dot-inner" cx="530" cy="135" r="4"/>
+      </g>
+      <!-- Santorini -->
+      <g class="map-dot" data-city="Santorini" data-price="$1,599" onmouseenter="showMapTooltip(event, 'Santorini', '$1,599')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="575" cy="175" r="12"/>
+        <circle class="map-dot-inner" cx="575" cy="175" r="4"/>
+      </g>
+      <!-- Tokyo -->
+      <g class="map-dot" data-city="Tokyo" data-price="$1,899" onmouseenter="showMapTooltip(event, 'Tokyo', '$1,899')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="920" cy="175" r="12"/>
+        <circle class="map-dot-inner" cx="920" cy="175" r="4"/>
+      </g>
+      <!-- Maldives -->
+      <g class="map-dot" data-city="Maldives" data-price="$2,199" onmouseenter="showMapTooltip(event, 'Maldives', '$2,199')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="740" cy="310" r="12"/>
+        <circle class="map-dot-inner" cx="740" cy="310" r="4"/>
+      </g>
+      <!-- Bali -->
+      <g class="map-dot" data-city="Bali" data-price="$1,499" onmouseenter="showMapTooltip(event, 'Bali', '$1,499')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="910" cy="330" r="12"/>
+        <circle class="map-dot-inner" cx="910" cy="330" r="4"/>
+      </g>
+      <!-- Amalfi -->
+      <g class="map-dot" data-city="Amalfi Coast" data-price="$1,799" onmouseenter="showMapTooltip(event, 'Amalfi Coast', '$1,799')" onmouseleave="hideMapTooltip()">
+        <circle class="map-dot-outer" cx="555" cy="160" r="12"/>
+        <circle class="map-dot-inner" cx="555" cy="160" r="4"/>
+      </g>
+    </svg>
+    <div class="map-tooltip" id="mapTooltip">
+      <div class="map-tooltip-city" id="tooltipCity"></div>
+      <div class="map-tooltip-price" id="tooltipPrice"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. BOOKING SECTION ===================== -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-form-side reveal">
+      <p class="section-label">Plan Your Journey</p>
+      <h2 class="section-title">Begin Your<br>Adventure</h2>
+      <p class="section-subtitle">Tell us your dream destination and we'll craft a personalized itinerary just for you.</p>
+
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Thank you! Our team will contact you within 24 hours.');">
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination">
+            <option value="">Select a destination</option>
+            <option>Paris, France</option>
+            <option>Santorini, Greece</option>
+            <option>Tokyo, Japan</option>
+            <option>Maldives</option>
+            <option>New York, USA</option>
+            <option>Amalfi Coast, Italy</option>
+            <option>Armenia</option>
+            <option>Bali, Indonesia</option>
+            <option>Dubai, UAE</option>
+            <option>Machu Picchu, Peru</option>
+            <option>Barcelona, Spain</option>
+            <option>Caribbean Islands</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dateFrom">Travel Date</label>
+            <input type="date" id="dateFrom">
+          </div>
+          <div class="form-group">
+            <label for="travelers">Travelers</label>
+            <select id="travelers">
+              <option>1 Traveler</option>
+              <option>2 Travelers</option>
+              <option>3 Travelers</option>
+              <option>4 Travelers</option>
+              <option>5+ Travelers</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tourType">Tour Type</label>
+          <select id="tourType">
+            <option>Tours</option>
+            <option>Cruises</option>
+            <option>Custom Experience</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="requests">Special Requests</label>
+          <textarea id="requests" placeholder="Tell us about any special requirements or preferences..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;">
+          Check Availability
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="booking-img-side reveal reveal-delay-2">
+      <img src="https://images.pexels.com/photos/1010657/pexels-photo-1010657.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Santorini" loading="lazy">
+      <div class="booking-img-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. TICKETS & EXPERIENCES ===================== -->
+<section class="tickets" id="experiences">
+  <div class="tickets-header reveal">
+    <p class="section-label">Unique Experiences</p>
+    <h2 class="section-title">Grab Your Ticket<br>to Adventure</h2>
+    <p class="section-subtitle">Exclusive, one-of-a-kind experiences handpicked for the adventurous traveler.</p>
+  </div>
+
+  <div class="tickets-grid">
+    <div class="ticket-card reveal reveal-delay-1">
+      <div class="ticket-top">
+        <p class="ticket-location">Paris, France</p>
+        <h3 class="ticket-name">Eiffel Tower Sunset Tour</h3>
+        <p class="ticket-duration">3 hours · Private guide · Champagne included</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$89</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal reveal-delay-2">
+      <div class="ticket-top">
+        <p class="ticket-location">Rome, Italy</p>
+        <h3 class="ticket-name">Colosseum Private Access</h3>
+        <p class="ticket-duration">4 hours · Skip the line · Underground tour</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$120</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal reveal-delay-3">
+      <div class="ticket-top">
+        <p class="ticket-location">Santorini, Greece</p>
+        <h3 class="ticket-name">Santorini Sailing</h3>
+        <p class="ticket-duration">5 hours · Catamaran · Sunset & dinner</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$150</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal reveal-delay-1">
+      <div class="ticket-top">
+        <p class="ticket-location">Tokyo, Japan</p>
+        <h3 class="ticket-name">Tokyo Food Tour</h3>
+        <p class="ticket-duration">4 hours · 8 tastings · Local markets</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$75</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal reveal-delay-2">
+      <div class="ticket-top">
+        <p class="ticket-location">Bali, Indonesia</p>
+        <h3 class="ticket-name">Bali Temple Trek</h3>
+        <p class="ticket-duration">6 hours · Sacred temples · Rice terraces</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$65</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+
+    <div class="ticket-card reveal reveal-delay-3">
+      <div class="ticket-top">
+        <p class="ticket-location">Amalfi, Italy</p>
+        <h3 class="ticket-name">Amalfi Coast Drive</h3>
+        <p class="ticket-duration">8 hours · Vintage convertible · Coastal stops</p>
+      </div>
+      <div class="ticket-bottom">
+        <div class="ticket-price">Per person<strong>$110</strong></div>
+        <button class="ticket-btn">Grab Your Spot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. TESTIMONIALS ===================== -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-label">Testimonials</p>
+    <h2 class="section-title">What Our Travelers Say</h2>
+    <p class="section-subtitle">Real stories from real travelers who trusted us with their dream vacations.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-quote">An absolutely unforgettable experience. From the private gondola in Venice to the sunset dinner in Santorini — every detail was pure perfection. Voyage & Co. transformed our anniversary into a fairy tale.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-author-img" src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Sarah Mitchell" loading="lazy">
+        <div>
+          <p class="testimonial-author-name">Sarah Mitchell</p>
+          <p class="testimonial-author-dest">Mediterranean Magic Tour</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-quote">The Asian Wonders tour exceeded all expectations. Kenji, our guide, opened doors we never knew existed. The street food tour in Bangkok alone was worth the trip. We're already planning our next journey.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-author-img" src="https://images.pexels.com/photos/1587009/pexels-photo-1587009.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Marcus Chen" loading="lazy">
+        <div>
+          <p class="testimonial-author-name">Marcus Chen</p>
+          <p class="testimonial-author-dest">Asian Wonders Tour</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testimonial-quote">Our Norwegian Fjords cruise was nothing short of spectacular. Waking up to glacial mountains, dining under the Northern Lights — this wasn't a vacation, it was a life-changing experience.</p>
+      <div class="testimonial-author">
+        <img class="testimonial-author-img" src="https://images.pexels.com/photos/1040880/pexels-photo-1040880.jpeg?auto=compress&cs=tinysrgb&w=150" alt="David Okonkwo" loading="lazy">
+        <div>
+          <p class="testimonial-author-name">David Okonkwo</p>
+          <p class="testimonial-author-dest">Norwegian Fjords Cruise</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. NEWSLETTER ===================== -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-content reveal">
+    <p class="section-label" style="justify-content:center;margin-bottom:1.5rem;">
+      <span style="display:flex;align-items:center;gap:1rem;"><span style="width:40px;height:1px;background:var(--warm-gold);"></span>Stay Inspired</span>
+    </p>
+    <h2 class="newsletter-title">Get Exclusive<br>Travel Deals</h2>
+    <p class="newsletter-subtitle">Join 50,000+ travelers getting weekly destination inspiration, insider tips, and members-only pricing.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome aboard! Check your inbox for your first travel inspiration.');">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== 11. FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Voyage <span>&</span> Co.</a>
+      <p>Crafting unforgettable luxury travel experiences since 2010. Your journey begins with a single step — let us guide the way.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Twitter">TW</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PN</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#">Paris</a></li>
+        <li><a href="#">Santorini</a></li>
+        <li><a href="#">Tokyo</a></li>
+        <li><a href="#">Maldives</a></li>
+        <li><a href="#">New York</a></li>
+        <li><a href="#">Amalfi Coast</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Tours</h4>
+      <ul>
+        <li><a href="#">Mediterranean Magic</a></li>
+        <li><a href="#">Asian Wonders</a></li>
+        <li><a href="#">European Highlights</a></li>
+        <li><a href="#">Caribbean Dream</a></li>
+        <li><a href="#">Custom Tours</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +1 (800) 555-VOYAGE
+      </div>
+      <div class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hello@voyageandco.com
+      </div>
+      <div class="footer-cta">
+        <a href="#booking" class="btn-outline" style="font-size:0.6rem;padding:0.7rem 1.2rem;">Book a Free Consultation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Voyage & Co. All rights reserved.</p>
+    <div style="display:flex;gap:2rem;">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CITY DETAIL MODAL ===================== -->
+<div class="modal-overlay" id="cityModal">
+  <div class="modal" style="max-width:900px;">
+    <button class="modal-close" onclick="closeModal('cityModal')">&times;</button>
+    <div class="city-modal-gallery" id="cityGallery">
+      <img src="" alt="" class="active" id="cityImg0">
+      <img src="" alt="" id="cityImg1">
+      <img src="" alt="" id="cityImg2">
+      <img src="" alt="" id="cityImg3">
+      <div class="gallery-arrows">
+        <button class="gallery-arrow" onclick="galleryPrev()">&#8249;</button>
+        <button class="gallery-arrow" onclick="galleryNext()">&#8250;</button>
+      </div>
+      <div class="gallery-nav" id="galleryDots"></div>
+    </div>
+    <div class="city-modal-body">
+      <div class="city-modal-header">
+        <div>
+          <p class="city-modal-country" id="cityCountry"></p>
+          <h2 class="city-modal-name" id="cityName"></h2>
+        </div>
+        <div class="city-modal-price-tag">
+          <p class="city-modal-price-label">Starting from</p>
+          <p class="city-modal-price" id="cityPrice"></p>
+        </div>
+      </div>
+      <p class="city-modal-desc" id="cityDesc"></p>
+      <div class="city-modal-highlights" id="cityHighlights"></div>
+      <div class="city-modal-actions">
+        <button class="btn-gold" onclick="openBookingModal(document.getElementById('cityName').textContent)">
+          Book This Destination
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline" onclick="closeModal('cityModal')">Back to Destinations</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal booking-modal">
+    <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+    <div class="booking-modal-header">
+      <p class="city-modal-country" id="bookingLabel">BOOKING</p>
+      <h2 class="booking-modal-title" id="bookingTitle">Book Your Journey</h2>
+      <p class="booking-modal-subtitle" id="bookingSubtitle">Complete the steps below to reserve your spot.</p>
+    </div>
+    <div class="booking-modal-body">
+      <!-- Steps indicator -->
+      <div class="booking-steps">
+        <div class="booking-step active" id="bStep1">
+          <div class="booking-step-num">1</div>
+          <div class="booking-step-label">Details</div>
+          <div class="booking-step-connector"></div>
+        </div>
+        <div class="booking-step" id="bStep2">
+          <div class="booking-step-num">2</div>
+          <div class="booking-step-label">Travelers</div>
+          <div class="booking-step-connector"></div>
+        </div>
+        <div class="booking-step" id="bStep3">
+          <div class="booking-step-num">3</div>
+          <div class="booking-step-label">Confirm</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Details -->
+      <div class="booking-step-content active" id="bContent1">
+        <div class="form-group">
+          <label>Destination / Package</label>
+          <input type="text" id="bDest" readonly>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" id="bDateIn">
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" id="bDateOut">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tour Type</label>
+          <select id="bType">
+            <option>Guided Tour</option>
+            <option>Self-Guided</option>
+            <option>Luxury Private</option>
+            <option>Cruise Package</option>
+          </select>
+        </div>
+        <div class="booking-nav">
+          <button class="btn-gold" onclick="bookingNext()">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 2: Travelers -->
+      <div class="booking-step-content" id="bContent2">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Adults</label>
+            <select id="bAdults">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Children</label>
+            <select id="bChildren">
+              <option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Lead Traveler Full Name</label>
+          <input type="text" id="bName" placeholder="e.g. John Smith">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="bEmail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="bPhone" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Special Requests (optional)</label>
+          <textarea id="bRequests" placeholder="Dietary needs, accessibility, celebrations..."></textarea>
+        </div>
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="bookingPrev()">&#8249; Back</button>
+          <button class="btn-gold" onclick="bookingNext()">Review Booking <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirmation -->
+      <div class="booking-step-content" id="bContent3">
+        <div class="booking-modal-summary" id="bookingSummary"></div>
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="bookingPrev()">&#8249; Back</button>
+          <button class="btn-gold" onclick="submitBooking()">Confirm & Book <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Confirmation screen -->
+      <div class="booking-step-content" id="bContent4">
+        <div class="confirmation">
+          <div class="confirmation-icon">&#10003;</div>
+          <h3 class="confirmation-title">Booking Confirmed!</h3>
+          <div class="confirmation-ref" id="confirmRef"></div>
+          <p class="confirmation-msg">Your journey is booked. A confirmation email has been sent with all the details. Our travel concierge will reach out within 24 hours to finalize your itinerary.</p>
+          <button class="btn-gold" onclick="closeModal('bookingModal')" style="margin:0 auto;">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST NOTIFICATION ===================== -->
+<div class="toast" id="toast">
+  <div class="toast-icon">&#10003;</div>
+  <div class="toast-text" id="toastText"></div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+// ===========================================================
+// DATA: Cities, Tours, Cruises, Experiences
+// ===========================================================
+const cityData = {
+  'Paris': {
+    country: 'France',
+    price: '$1,299',
+    priceNum: 1299,
+    desc: 'The City of Light needs no introduction. From the iron lattice of the Eiffel Tower to the quiet charm of Montmartre, Paris is a masterclass in art, cuisine, and romance. Stroll along the Seine at golden hour, lose yourself in the Louvre, or savour a perfect croissant at a corner café.',
+    images: [
+      'https://images.pexels.com/photos/532826/pexels-photo-532826.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2363/france-landmark-lights-night.jpg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🗼', label: 'Must See', value: 'Eiffel Tower' },
+      { icon: '🎨', label: 'Culture', value: 'The Louvre' },
+      { icon: '🥐', label: 'Cuisine', value: 'French Pastries' }
+    ]
+  },
+  'Santorini': {
+    country: 'Greece',
+    price: '$1,599',
+    priceNum: 1599,
+    desc: 'Perched on volcanic cliffs above the Aegean Sea, Santorini is a dreamscape of white-washed buildings and blue-domed churches. Watch the world\'s most famous sunset from Oia, explore ancient ruins at Akrotiri, or sail the caldera on a private catamaran.',
+    images: [
+      'https://images.pexels.com/photos/1010657/pexels-photo-1010657.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/161815/santorini-oia-greece-water-161815.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    highlights: [
+      { icon: '🌅', label: 'Must See', value: 'Oia Sunset' },
+      { icon: '⛵', label: 'Activity', value: 'Caldera Sailing' },
+      { icon: '🍷', label: 'Cuisine', value: 'Volcanic Wine' }
+    ]
+  },
+  'Tokyo': {
+    country: 'Japan',
+    price: '$1,899',
+    priceNum: 1899,
+    desc: 'A city where ancient temples stand beside neon-lit skyscrapers, Tokyo is a sensory overload in the best possible way. Discover serene gardens in Shinjuku, feast on the world\'s freshest sushi at Tsukiji, and experience the organized chaos of Shibuya Crossing.',
+    images: [
+      'https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2506923/pexels-photo-2506923.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/3408354/pexels-photo-3408354.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2187605/pexels-photo-2187605.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '⛩️', label: 'Must See', value: 'Senso-ji Temple' },
+      { icon: '🍣', label: 'Cuisine', value: 'Omakase Sushi' },
+      { icon: '🌸', label: 'Season', value: 'Cherry Blossoms' }
+    ]
+  },
+  'Maldives': {
+    country: 'Maldives',
+    price: '$2,199',
+    priceNum: 2199,
+    desc: 'A thousand coral islands scattered across the Indian Ocean, the Maldives is the ultimate escape. Stay in overwater bungalows, dive into technicolor reefs, and dine on pristine sandbanks under a canopy of stars. Pure paradise, redefined.',
+    images: [
+      'https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1287460/pexels-photo-1287460.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1591373/pexels-photo-1591373.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🏝️', label: 'Stay', value: 'Overwater Villa' },
+      { icon: '🤿', label: 'Activity', value: 'Reef Diving' },
+      { icon: '🌊', label: 'Best For', value: 'Honeymoons' }
+    ]
+  },
+  'New York': {
+    country: 'United States',
+    price: '$999',
+    priceNum: 999,
+    desc: 'The city that never sleeps offers an intensity of experience found nowhere else on earth. From the bright lights of Broadway to the green expanse of Central Park, from world-class museums to legendary street food — New York is a universe unto itself.',
+    images: [
+      'https://images.pexels.com/photos/802024/pexels-photo-802024.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2190283/pexels-photo-2190283.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1239162/pexels-photo-1239162.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🗽', label: 'Must See', value: 'Statue of Liberty' },
+      { icon: '🎭', label: 'Culture', value: 'Broadway Shows' },
+      { icon: '🌳', label: 'Relaxation', value: 'Central Park' }
+    ]
+  },
+  'Amalfi Coast': {
+    country: 'Italy',
+    price: '$1,799',
+    priceNum: 1799,
+    desc: 'A UNESCO World Heritage coastline where pastel villages cling to dramatic cliffs above the Tyrrhenian Sea. Wind along the famous coastal road, taste fresh limoncello in Positano, explore the ancient ruins of Pompeii, and dine on seafood as the sun melts into the Mediterranean.',
+    images: [
+      'https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2893285/pexels-photo-2893285.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2440024/pexels-photo-2440024.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2898214/pexels-photo-2898214.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🏘️', label: 'Must See', value: 'Positano' },
+      { icon: '🍋', label: 'Taste', value: 'Limoncello' },
+      { icon: '🚗', label: 'Experience', value: 'Coastal Drive' }
+    ]
+  },
+  'Armenia': {
+    country: 'Armenia',
+    price: '$899',
+    priceNum: 899,
+    desc: 'One of the world\'s oldest civilizations, Armenia is a land of ancient monasteries perched on dramatic cliffs, snow-capped mountains, and warm hospitality. Explore the medieval Geghard Monastery, gaze at Mount Ararat, taste legendary brandy, and discover a cuisine that rivals any in the Mediterranean.',
+    images: [
+      'https://images.pexels.com/photos/11885453/pexels-photo-11885453.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/17550018/pexels-photo-17550018.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/11885451/pexels-photo-11885451.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/29206201/pexels-photo-29206201.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '⛪', label: 'Must See', value: 'Geghard Monastery' },
+      { icon: '🏔️', label: 'Landscape', value: 'Mount Ararat' },
+      { icon: '🍷', label: 'Taste', value: 'Armenian Brandy' }
+    ]
+  },
+  'Bali': {
+    country: 'Indonesia',
+    price: '$1,499',
+    priceNum: 1499,
+    desc: 'The Island of the Gods is a tropical paradise of emerald rice terraces, ancient temples draped in incense, and pristine beaches. From the cultural heart of Ubud to the surf breaks of Uluwatu, Bali offers spiritual renewal and wild adventure in equal measure.',
+    images: [
+      'https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2587004/pexels-photo-2587004.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1822458/pexels-photo-1822458.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2474689/pexels-photo-2474689.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🛕', label: 'Must See', value: 'Uluwatu Temple' },
+      { icon: '🌾', label: 'Landscape', value: 'Tegallalang Rice Terraces' },
+      { icon: '🧘', label: 'Wellness', value: 'Ubud Yoga Retreats' }
+    ]
+  },
+  'Dubai': {
+    country: 'UAE',
+    price: '$1,699',
+    priceNum: 1699,
+    desc: 'A futuristic metropolis rising from the desert, Dubai dazzles with record-breaking architecture, luxury shopping, and golden sand dunes. Ascend the Burj Khalifa at sunset, haggle in the gold souk, dine in underwater restaurants, and ride dune buggies across the Arabian Desert.',
+    images: [
+      'https://images.pexels.com/photos/1470502/pexels-photo-1470502.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2115367/pexels-photo-2115367.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/3787839/pexels-photo-3787839.jpeg?auto=compress&cs=tinysrgb&w=1200'
+    ],
+    highlights: [
+      { icon: '🏙️', label: 'Must See', value: 'Burj Khalifa' },
+      { icon: '🏜️', label: 'Adventure', value: 'Desert Safari' },
+      { icon: '🛍️', label: 'Shopping', value: 'Dubai Mall' }
+    ]
+  },
+  'Machu Picchu': {
+    country: 'Peru',
+    price: '$1,399',
+    priceNum: 1399,
+    desc: 'High in the Andes above the Sacred Valley, the lost city of the Incas emerges from the clouds like a dream. Trek the legendary Inca Trail, stand at the Sun Gate at dawn, explore Cusco\'s colonial plazas, and feast on world-renowned Peruvian cuisine.',
+    images: [
+      'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2929906/pexels-photo-2929906.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/90597/pexels-photo-90597.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    highlights: [
+      { icon: '🏛️', label: 'Must See', value: 'Inca Citadel' },
+      { icon: '🥾', label: 'Trek', value: 'Inca Trail' },
+      { icon: '🍽️', label: 'Cuisine', value: 'Peruvian Ceviche' }
+    ]
+  },
+  'Barcelona': {
+    country: 'Spain',
+    price: '$1,199',
+    priceNum: 1199,
+    desc: 'Gaudí\'s masterpiece city pulses with Catalan creativity, sun-drenched beaches, and an electrifying food scene. Wander through the surreal Sagrada Família, lose yourself in the Gothic Quarter, feast on tapas in La Boqueria, and watch the sunset from Park Güell.',
+    images: [
+      'https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/819764/pexels-photo-819764.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1386444/pexels-photo-1386444.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      'https://images.pexels.com/photos/1388030/pexels-photo-1388030.jpeg?auto=compress&cs=tinysrgb&w=800'
+    ],
+    highlights: [
+      { icon: '⛪', label: 'Must See', value: 'Sagrada Família' },
+      { icon: '🍷', label: 'Cuisine', value: 'Tapas & Cava' },
+      { icon: '🏖️', label: 'Leisure', value: 'Barceloneta Beach' }
+    ]
+  }
+};
+
+const tourData = {
+  'Mediterranean Magic': { price: '$3,299', priceNum: 3299, duration: '8 Days / 7 Nights', route: 'Italy, Greece, Croatia' },
+  'Asian Wonders': { price: '$2,899', priceNum: 2899, duration: '10 Days / 9 Nights', route: 'Japan, Thailand, Bali' },
+  'European Highlights': { price: '$3,599', priceNum: 3599, duration: '12 Days / 11 Nights', route: 'France, Spain, Switzerland' },
+  'Caribbean Dream': { price: '$2,499', priceNum: 2499, duration: '7 Days / 6 Nights', route: 'Multiple Islands Cruise' }
+};
+
+const cruiseData = {
+  'Mediterranean Splendor': { price: '$4,500', priceNum: 4500, duration: '12 Nights', route: 'Barcelona → Venice' },
+  'Caribbean Paradise': { price: '$2,800', priceNum: 2800, duration: '7 Nights', route: 'Miami → Caribbean → Miami' },
+  'Norwegian Fjords': { price: '$3,900', priceNum: 3900, duration: '10 Nights', route: 'Bergen → Oslo' }
+};
+
+const experienceData = {
+  'Eiffel Tower Sunset Tour': { price: '$89', priceNum: 89, location: 'Paris' },
+  'Colosseum Private Access': { price: '$120', priceNum: 120, location: 'Rome' },
+  'Santorini Sailing': { price: '$150', priceNum: 150, location: 'Santorini' },
+  'Tokyo Food Tour': { price: '$75', priceNum: 75, location: 'Tokyo' },
+  'Bali Temple Trek': { price: '$65', priceNum: 65, location: 'Bali' },
+  'Amalfi Coast Drive': { price: '$110', priceNum: 110, location: 'Amalfi Coast' }
+};
+
+// ===========================================================
+// CORE: Navigation, Parallax, Scroll Reveal
+// ===========================================================
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+function toggleMobileNav() {
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+}
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open'));
+});
+
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  const s = window.pageYOffset;
+  if (heroBg && s < window.innerHeight) heroBg.style.transform = `scale(1.1) translateY(${s * 0.3}px)`;
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ===========================================================
+// MAP TOOLTIP
+// ===========================================================
+function showMapTooltip(event, city, price) {
+  const tooltip = document.getElementById('mapTooltip');
+  const svgRect = document.querySelector('.map-svg').getBoundingClientRect();
+  const circle = event.target.closest('.map-dot').querySelector('.map-dot-inner');
+  const cx = parseFloat(circle.getAttribute('cx'));
+  const cy = parseFloat(circle.getAttribute('cy'));
+  tooltip.style.left = ((cx / 1200) * svgRect.width + 15) + 'px';
+  tooltip.style.top = ((cy / 600) * svgRect.height - 30) + 'px';
+  document.getElementById('tooltipCity').textContent = city;
+  document.getElementById('tooltipPrice').textContent = 'From ' + price;
+  tooltip.classList.add('active');
+}
+function hideMapTooltip() { document.getElementById('mapTooltip').classList.remove('active'); }
+
+// Make map dots clickable — open city modal
+document.querySelectorAll('.map-dot').forEach(dot => {
+  dot.addEventListener('click', () => {
+    const city = dot.getAttribute('data-city');
+    if (cityData[city]) openCityModal(city);
+  });
+});
+
+// ===========================================================
+// MODAL SYSTEM
+// ===========================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// Close on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => {
+      m.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+// ===========================================================
+// CITY DETAIL MODAL
+// ===========================================================
+let currentGalleryIndex = 0;
+let currentGalleryImages = [];
+
+function openCityModal(cityName) {
+  const city = cityData[cityName];
+  if (!city) return;
+
+  document.getElementById('cityCountry').textContent = city.country;
+  document.getElementById('cityName').textContent = cityName;
+  document.getElementById('cityPrice').textContent = city.price;
+  document.getElementById('cityDesc').textContent = city.desc;
+
+  // Gallery images
+  currentGalleryImages = city.images;
+  currentGalleryIndex = 0;
+  for (let i = 0; i < 4; i++) {
+    const img = document.getElementById('cityImg' + i);
+    img.src = city.images[i] || '';
+    img.alt = cityName;
+    img.classList.toggle('active', i === 0);
+  }
+
+  // Gallery dots
+  const dotsContainer = document.getElementById('galleryDots');
+  dotsContainer.innerHTML = '';
+  city.images.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  // Highlights
+  const hl = document.getElementById('cityHighlights');
+  hl.innerHTML = city.highlights.map(h => `
+    <div class="city-highlight">
+      <div class="city-highlight-icon">${h.icon}</div>
+      <div class="city-highlight-label">${h.label}</div>
+      <div class="city-highlight-value">${h.value}</div>
+    </div>
+  `).join('');
+
+  openModal('cityModal');
+}
+
+function goToSlide(index) {
+  currentGalleryIndex = index;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('cityImg' + i).classList.toggle('active', i === index);
+  }
+  document.querySelectorAll('#galleryDots .gallery-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === index);
+  });
+}
+
+function galleryNext() {
+  goToSlide((currentGalleryIndex + 1) % currentGalleryImages.length);
+}
+function galleryPrev() {
+  goToSlide((currentGalleryIndex - 1 + currentGalleryImages.length) % currentGalleryImages.length);
+}
+
+// Auto-advance gallery
+setInterval(() => {
+  if (document.getElementById('cityModal').classList.contains('active')) {
+    galleryNext();
+  }
+}, 4000);
+
+// Wire up destination cards
+document.querySelectorAll('.dest-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.dest-card-btn')) e.preventDefault();
+    const name = card.querySelector('.dest-card-name').textContent;
+    openCityModal(name);
+  });
+});
+
+// ===========================================================
+// BOOKING MODAL (Multi-step)
+// ===========================================================
+let bookingStep = 1;
+let currentBookingItem = '';
+let currentBookingPrice = 0;
+
+function openBookingModal(itemName, priceOverride) {
+  // Close any open city modal
+  closeModal('cityModal');
+
+  // Determine price
+  let price = priceOverride || 0;
+  if (!price) {
+    if (cityData[itemName]) price = cityData[itemName].priceNum;
+    else if (tourData[itemName]) price = tourData[itemName].priceNum;
+    else if (cruiseData[itemName]) price = cruiseData[itemName].priceNum;
+    else if (experienceData[itemName]) price = experienceData[itemName].priceNum;
+  }
+
+  currentBookingItem = itemName;
+  currentBookingPrice = price;
+
+  // Reset form
+  bookingStep = 1;
+  updateBookingSteps();
+  document.getElementById('bDest').value = itemName;
+  document.getElementById('bName').value = '';
+  document.getElementById('bEmail').value = '';
+  document.getElementById('bPhone').value = '';
+  document.getElementById('bRequests').value = '';
+
+  // Set default dates
+  const today = new Date();
+  const nextMonth = new Date(today);
+  nextMonth.setMonth(nextMonth.getMonth() + 1);
+  const weekLater = new Date(nextMonth);
+  weekLater.setDate(weekLater.getDate() + 7);
+  document.getElementById('bDateIn').value = nextMonth.toISOString().split('T')[0];
+  document.getElementById('bDateOut').value = weekLater.toISOString().split('T')[0];
+
+  document.getElementById('bookingTitle').textContent = 'Book: ' + itemName;
+
+  openModal('bookingModal');
+}
+
+function updateBookingSteps() {
+  for (let i = 1; i <= 3; i++) {
+    const step = document.getElementById('bStep' + i);
+    const content = document.getElementById('bContent' + i);
+    step.classList.remove('active', 'completed');
+    content.classList.remove('active');
+    if (i < bookingStep) step.classList.add('completed');
+    if (i === bookingStep) step.classList.add('active');
+  }
+  document.getElementById('bContent' + bookingStep).classList.add('active');
+  document.getElementById('bContent4').classList.remove('active');
+}
+
+function bookingNext() {
+  if (bookingStep === 1) {
+    if (!document.getElementById('bDateIn').value) {
+      showToast('Missing Date', 'Please select a check-in date.');
+      return;
+    }
+  }
+  if (bookingStep === 2) {
+    if (!document.getElementById('bName').value || !document.getElementById('bEmail').value) {
+      showToast('Missing Info', 'Please enter your name and email.');
+      return;
+    }
+    // Build summary
+    buildBookingSummary();
+  }
+  if (bookingStep < 3) {
+    bookingStep++;
+    updateBookingSteps();
+  }
+}
+
+function bookingPrev() {
+  if (bookingStep > 1) {
+    bookingStep--;
+    updateBookingSteps();
+  }
+}
+
+function buildBookingSummary() {
+  const adults = parseInt(document.getElementById('bAdults').value);
+  const children = parseInt(document.getElementById('bChildren').value);
+  const total = currentBookingPrice * adults + (currentBookingPrice * 0.5 * children);
+
+  const html = `
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Package</span>
+      <span class="booking-summary-value">${currentBookingItem}</span>
+    </div>
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Dates</span>
+      <span class="booking-summary-value">${document.getElementById('bDateIn').value} to ${document.getElementById('bDateOut').value}</span>
+    </div>
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Type</span>
+      <span class="booking-summary-value">${document.getElementById('bType').value}</span>
+    </div>
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Travelers</span>
+      <span class="booking-summary-value">${adults} Adult${adults > 1 ? 's' : ''}${children ? ', ' + children + ' Child' + (children > 1 ? 'ren' : '') : ''}</span>
+    </div>
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Lead Traveler</span>
+      <span class="booking-summary-value">${document.getElementById('bName').value}</span>
+    </div>
+    <div class="booking-summary-row">
+      <span class="booking-summary-label">Email</span>
+      <span class="booking-summary-value">${document.getElementById('bEmail').value}</span>
+    </div>
+    ${document.getElementById('bRequests').value ? `<div class="booking-summary-row">
+      <span class="booking-summary-label">Requests</span>
+      <span class="booking-summary-value">${document.getElementById('bRequests').value}</span>
+    </div>` : ''}
+    <div class="booking-summary-row booking-summary-total">
+      <span class="booking-summary-label">Estimated Total</span>
+      <span class="booking-summary-value">$${total.toLocaleString()}</span>
+    </div>
+  `;
+  document.getElementById('bookingSummary').innerHTML = html;
+}
+
+function submitBooking() {
+  // Generate fake ref
+  const ref = 'VYG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  document.getElementById('confirmRef').textContent = 'Ref: ' + ref;
+
+  // Show confirmation
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById('bContent' + i).classList.remove('active');
+    document.getElementById('bStep' + i).classList.add('completed');
+    document.getElementById('bStep' + i).classList.remove('active');
+  }
+  document.getElementById('bContent4').classList.add('active');
+}
+
+// ===========================================================
+// WIRE UP ALL BUTTONS
+// ===========================================================
+
+// Tour "Book Now" buttons
+document.querySelectorAll('.tour-card').forEach(card => {
+  const btn = card.querySelector('.tour-book-btn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const name = card.querySelector('.tour-card-title').textContent;
+      openBookingModal(name);
+    });
+  }
+  // Also make the whole card image clickable
+  const img = card.querySelector('.tour-card-img');
+  if (img) {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      const name = card.querySelector('.tour-card-title').textContent;
+      openBookingModal(name);
+    });
+  }
+});
+
+// Cruise "Reserve" buttons
+document.querySelectorAll('.cruise-card').forEach(card => {
+  const btn = card.querySelector('.btn-outline');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const name = card.querySelector('.cruise-card-title').textContent;
+      openBookingModal(name);
+    });
+  }
+});
+
+// Experience ticket "Grab Your Spot" buttons
+document.querySelectorAll('.ticket-card').forEach(card => {
+  const btn = card.querySelector('.ticket-btn');
+  if (btn) {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const name = card.querySelector('.ticket-name').textContent;
+      openBookingModal(name);
+    });
+  }
+  // Make whole ticket clickable
+  card.addEventListener('click', () => {
+    const name = card.querySelector('.ticket-name').textContent;
+    openBookingModal(name);
+  });
+});
+
+// Hero CTA — smooth scroll handled by anchor link listener above
+
+// Booking form on the page (section 7)
+document.querySelector('.booking-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const dest = document.getElementById('destination').value;
+  if (dest) openBookingModal(dest);
+  else openBookingModal('Custom Journey');
+});
+
+// ===========================================================
+// TOAST NOTIFICATIONS
+// ===========================================================
+function showToast(title, message) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').innerHTML = `<strong>${title}</strong>${message}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ===========================================================
+// ANIMATE ROUTE LINES
+// ===========================================================
+const mapSec = document.querySelector('.map-section');
+const routeObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.map-route').forEach(r => r.style.animation = 'drawRoute 20s linear infinite');
+    }
+  });
+}, { threshold: 0.3 });
+if (mapSec) routeObs.observe(mapSec);
+</script>
+
+</body>
+</html>
